@@ -1,0 +1,27 @@
+{
+  "arch": "rnn",
+  "cell": "lstm",
+  "bidirectional": true,
+  "attention": true,
+  "hidden": 128,
+  "dropout": 0.3,
+  "in_dim": 126,
+  "n_classes": 6,
+  "signs": [
+    "one",
+    "two",
+    "three",
+    "a",
+    "b",
+    "c"
+  ],
+  "norm": "wrist",
+  "use_pose": false,
+  "people": [
+    1
+  ],
+  "test_person": null,
+  "n_train": 84,
+  "n_val": 18,
+  "n_test": 18
+}

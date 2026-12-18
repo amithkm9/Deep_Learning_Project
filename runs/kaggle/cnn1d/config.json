@@ -1,0 +1,14 @@
+{
+  "arch": "cnn",
+  "cell": "lstm",
+  "bidirectional": true,
+  "attention": true,
+  "hidden": 128,
+  "channels": 234,
+  "norm": "body",
+  "augment": true,
+  "use_pose": true,
+  "in_dim": 153,
+  "n_classes": 250,
+  "seed": 0
+}

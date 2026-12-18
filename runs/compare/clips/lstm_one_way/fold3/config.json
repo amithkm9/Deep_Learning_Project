@@ -1,0 +1,9 @@
+{
+  "arch": "rnn",
+  "cell": "lstm",
+  "bidirectional": false,
+  "attention": true,
+  "hidden": 216,
+  "in_dim": 126,
+  "n_classes": 6
+}

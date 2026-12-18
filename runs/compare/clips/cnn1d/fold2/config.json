@@ -1,0 +1,6 @@
+{
+  "arch": "cnn",
+  "channels": 234,
+  "in_dim": 126,
+  "n_classes": 6
+}

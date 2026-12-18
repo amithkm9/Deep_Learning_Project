@@ -1,0 +1,28 @@
+# environment and caches
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.DS_Store
+
+# Kaggle ISLR data: 53 GB, Kaggle's terms do not allow redistribution (notebooks 01-02 download and build it)
+data/raw/asl-signs/
+data/raw/*.zip
+data/processed/landmarks_kaggle.npz
+
+# figures are kept (a global ignore drops outputs/), but not the webcam photos of notebook 00
+!outputs/
+outputs/snapshot_*
+
+# LaTeX intermediates
+report/*.aux
+report/*.log
+report/*.bbl
+report/*.blg
+report/*.out
+
+# trained models (a global *.pt ignore would drop them): Part 1 runs and the app's model are kept;
+# runs/compare is a cache that notebook 07 rebuilds
+!runs/kaggle/*/model.pt
+!runs/custom/*/model.pt

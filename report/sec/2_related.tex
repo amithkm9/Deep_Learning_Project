@@ -1,0 +1,15 @@
+\section{Related work}
+\label{sec:related}
+
+\paragraph{Isolated sign recognition.}
+WLASL~\cite{li2020wlasl} provides over 2,000 American Sign Language words from more than 100 signers as RGB video and
+compares appearance-based and pose-based baselines. The Kaggle \emph{Isolated Sign Language
+Recognition} competition~\cite{chow2023gislr} instead releases MediaPipe landmarks for 250 signs, which is the
+setting we study: no pixels, and evaluation on signers held out from training.
+
+\paragraph{Sequence models.}
+LSTMs~\cite{hochreiter1997lstm} address vanishing gradients with a gated, additive cell state; bidirectional
+RNNs~\cite{schuster1997brnn} combine a forward and a backward pass so that every time step sees past and future
+context, which suits the classification of complete clips. GRUs~\cite{cho2014gru} use fewer gates at similar
+accuracy. Additive attention~\cite{bahdanau2015attention} lets a model weight time steps instead of keeping only the
+last state; we use it as a pooling layer over frames.

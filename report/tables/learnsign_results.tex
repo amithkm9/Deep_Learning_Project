@@ -1,0 +1,12 @@
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Model & Accuracy & \textit{two} & \textit{three} & Params \\
+\midrule
+1D-CNN & 95.8 $\pm$ 2.9 & 95 & 85 & 777.6k \\
+Log.\ reg., mean hand & 95.0 $\pm$ 3.5 & 85 & 85 & 762 \\
+BiGRU + attention & 94.2 $\pm$ 3.7 & 95 & 75 & 775.1k \\
+BiLSTM + attention & 91.7 $\pm$ 2.9 & 65 & 85 & 774.3k \\
+LSTM, one direction & 90.8 $\pm$ 5.4 & 80 & 70 & 773.7k \\
+BiLSTM, mean pool & 90.8 $\pm$ 4.6 & 80 & 65 & 741.3k \\
+\bottomrule
+\end{tabular}

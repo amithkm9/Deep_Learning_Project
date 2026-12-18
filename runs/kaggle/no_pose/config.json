@@ -1,0 +1,13 @@
+{
+  "arch": "rnn",
+  "cell": "lstm",
+  "bidirectional": true,
+  "attention": true,
+  "hidden": 128,
+  "norm": "body",
+  "augment": true,
+  "use_pose": false,
+  "in_dim": 126,
+  "n_classes": 250,
+  "seed": 0
+}

@@ -1,0 +1,31 @@
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+    font=\footnotesize,
+    stage/.style={draw=black!45, rounded corners=3pt, fill=black!3, align=center, minimum height=3.0cm,
+                  inner sep=4pt, text width=#1},
+    stage/.default=2.45cm,
+    model/.style={stage=2.75cm, fill=vizblue!10, draw=vizblue!70!black},
+    head/.style={font=\footnotesize\bfseries, anchor=south},
+    arr/.style={-{Stealth[length=2.2mm]}, line width=0.8pt, black!60}]
+  \node[stage=1.9cm] (vid) {\textbf{Sign video}\\[3pt] one person,\\one sign,\\$T$ frames\\(here $T{=}175$)};
+  \node[stage=3.0cm, right=5mm of vid, inner sep=1pt] (lm)
+    {\includegraphics[height=2.8cm]{fig/overview_landmarks.pdf}};
+  \node[stage, right=5mm of lm] (norm)
+    {\textbf{Preprocess}\\[3pt] body normalization\\resample to 30 frames\\[2pt] $\mathbf{X}\in\mathbb{R}^{30\times153}$\\[2pt]
+     {\scriptsize (+ augmentation\\ in training)}};
+  \node[model, right=5mm of norm] (net)
+    {\textbf{BiLSTM + attention}\\[3pt] 2 bidirectional LSTM layers,\\attention pooling over\\the 30 frames, classifier\\[2pt]
+     {\scriptsize (\cref{fig:model})}};
+  \node[stage=3.65cm, right=5mm of net, inner sep=1pt] (out)
+    {\includegraphics[height=2.7cm]{fig/overview_prediction.pdf}};
+  \node[head] at (lm.north) {MediaPipe Holistic: 51 landmarks};
+  \node[head] at (out.north) {Prediction over 250 signs};
+  \foreach \a/\b in {vid/lm, lm/norm, norm/net, net/out} \draw[arr] (\a) -- (\b);
+\end{tikzpicture}
+\caption{\textbf{Overview.} A test clip of the sign \emph{donkey} by a signer never seen in training.
+MediaPipe reduces every frame to 51 hand and upper-body landmarks (shown: the middle frame, with the signing hand in
+blue and the path of its wrist over the clip in orange). After normalization and resampling, our from-scratch BiLSTM
+with attention classifies the sequence; its five most probable signs are shown, with the correct one in blue.}
+\label{fig:overview}
+\end{figure*}

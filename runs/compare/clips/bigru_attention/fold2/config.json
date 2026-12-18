@@ -1,0 +1,9 @@
+{
+  "arch": "rnn",
+  "cell": "gru",
+  "bidirectional": true,
+  "attention": true,
+  "hidden": 148,
+  "in_dim": 126,
+  "n_classes": 6
+}

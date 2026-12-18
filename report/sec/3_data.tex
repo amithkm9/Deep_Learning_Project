@@ -1,0 +1,37 @@
+\section{Datasets}
+\label{sec:data}
+
+\begin{table}[t]
+  \centering\small
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+     & Kaggle ISLR~\cite{chow2023gislr} & LearnSign-6 (ours) \\
+    \midrule
+    Signs & 250 & 6 \\
+    Clips & 94,477 & 120 \\
+    Signers & 21 & 1 \\
+    Frames per clip & 22 median (2--537) & 30 \\
+    Points used & hands + 9 pose & one hand \\
+    Features per frame & 153 & 126 \\
+    Split & signers 15/3/3 & 5-fold \\
+    \bottomrule
+  \end{tabular}
+  \caption{The two datasets. Kaggle clips per split: 67,275 train, 14,070 validation, 13,132 test.}
+  \label{tab:data}
+\end{table}
+
+\paragraph{Kaggle ISLR (main study).}
+The competition data~\cite{chow2023gislr} contains 94,477 clips of 250 signs by 21 signers, stored as MediaPipe
+Holistic output: 543 landmarks per frame (468 face, 33 pose, 21 per hand), with missing hands marked as NaN. We keep
+the two hands and nine upper-body points (nose, mouth corners, shoulders, elbows, wrists), \ie $51$ points $\times$
+$(x,y,z)$, and drop the face. Clips are short and irregular (median 22 frames, range 2--537). We split by
+\emph{signer}, not by clip: 15 signers for training, 3 for validation (model selection and early stopping) and 3 for
+testing, used once at the end (\cref{tab:data}). The test numbers therefore estimate accuracy for a new person.
+
+\paragraph{LearnSign-6 (application).}
+For the app we recorded our own data for six signs of the LearnSign learning app: \emph{one, two, three, A, B, C}.
+A participant watches the app's reference video of the sign, presses a key, and after a 3-second countdown the
+webcam is recorded until 30 frames contain a hand; the clip is replayed and kept or redone. This mirrors how the
+app's users behave: they copy a video and need no prior signing knowledge. We recorded 20 clips per sign
+(120 clips, one signer). These signs are static hand shapes, so only the signing hand is used (\cref{sec:app}).

@@ -1,0 +1,10 @@
+{
+  "test": "held-out clips of the recorded people",
+  "n_test": 18,
+  "accuracy": 0.8888888888888888,
+  "macro_f1": 0.875,
+  "mirrored_accuracy": 0.8888888888888888,
+  "cpu_ms": 1.7669579974608496,
+  "best_epoch": 16,
+  "val_accuracy": 0.9444444444444444
+}

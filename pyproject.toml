@@ -1,0 +1,33 @@
+[project]
+name = "slr"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "gradio>=6.33.1",
+    "ipykernel>=7.4.0",
+    "ipywidgets>=8.1.9",
+    "jupyterlab>=4.7.0",
+    "kaggle>=2.2.5",
+    "matplotlib>=3.11.2",
+    "mediapipe>=1.4.0",
+    "numpy>=2.5.5",
+    "opencv-python>=5.1.0.95",
+    "pandas>=3.1.2",
+    "pyarrow>=26.0.1",
+    "scikit-learn>=1.10.0",
+    "torch>=2.15.0",
+    "tqdm>=4.70.2",
+]
+
+[dependency-groups]
+dev = [
+    "nbconvert>=7.18.0",
+    "pytest>=9.2.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["slr"]

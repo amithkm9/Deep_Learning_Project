@@ -1,0 +1,20 @@
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Model & Top-1 & Top-5 & F1 & $\Delta$Top-1 & ms \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{Proposed}} \\
+\hspace{0.6em}BiLSTM + attention & 54.0 & 78.1 & 52.9 & -- & 1.9 \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{Comparison models}} \\
+\hspace{0.6em}1D-CNN & \textbf{55.6} & \textbf{81.0} & \textbf{54.6} & $+1.6$ & 0.4 \\
+\hspace{0.6em}BiGRU + attention & 55.1 & 79.7 & 53.9 & $+1.1$ & 2.0 \\
+\hspace{0.6em}LSTM, one direction & 53.4 & 78.2 & 52.5 & $-0.6$ & 1.0 \\
+\hspace{0.6em}BiLSTM, mean pool & 52.4 & 77.5 & 51.3 & $-1.6$ & 1.6 \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{Ablations of the proposed model}} \\
+\hspace{0.6em}wrist norm., not body & 53.7 & 79.5 & 52.6 & $-0.3$ & 1.8 \\
+\hspace{0.6em}no pose points & 53.0 & 78.4 & 51.8 & $-1.0$ & 1.7 \\
+\hspace{0.6em}no normalization & 51.9 & 76.7 & 50.6 & $-2.1$ & 1.7 \\
+\hspace{0.6em}no augmentation & 48.0 & 73.2 & 46.4 & $-6.0$ & 1.7 \\
+\bottomrule
+\end{tabular}

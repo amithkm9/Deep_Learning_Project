@@ -1,0 +1,69 @@
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+    x=1cm, y=1cm, font=\footnotesize,
+    box/.style={draw=black!55, rounded corners=1.5pt, minimum height=0.56cm, inner sep=1.5pt, align=center},
+    inp/.style={box, minimum width=1.25cm, fill=black!4},
+    proj/.style={box, minimum width=1.25cm, fill=black!12},
+    fw/.style={box, minimum width=1.05cm, fill=vizblue!14, draw=vizblue!80!black},
+    bw/.style={box, minimum width=1.05cm, fill=vizorange!16, draw=vizorange!85!black},
+    hid/.style={circle, draw=black!60, fill=white, inner sep=0pt, minimum size=0.62cm},
+    side/.style={box, minimum width=4.05cm, fill=black!4},
+    dims/.style={font=\scriptsize, text=black!60, anchor=west, align=left},
+    arr/.style={-{Stealth[length=1.5mm]}, black!55, line width=0.55pt},
+    farr/.style={-{Stealth[length=1.6mm]}, vizblue!80!black, line width=0.75pt},
+    barr/.style={-{Stealth[length=1.6mm]}, vizorange!85!black, line width=0.75pt}]
+
+  % ---- the recurrent part, unrolled over time: frames t = 1, 2 and 30 (dots in between)
+  \foreach \c/\x/\t in {1/0/1, 2/2.3/2, 3/5.6/30} {
+    \node[inp]  (x\c) at (\x, 0)       {$\mathbf{x}_{\t}$};
+    \node[proj] (p\c) at (\x, 1.05)    {Dense+LN};
+    \node[fw]   (f\c) at (\x-0.3, 2.2) {LSTM$\rightarrow$};
+    \node[bw]   (b\c) at (\x+0.3, 3.2) {LSTM$\leftarrow$};
+    \node[hid]  (h\c) at (\x, 4.35)    {$\mathbf{h}_{\t}$};
+    \draw[arr]  (x\c) -- (p\c);
+    \draw[arr]  ([xshift=-0.3cm]p\c.north) -- (f\c.south);                              % input -> forward
+    \draw[arr]  ([xshift=0.45cm]p\c.north) -- ([xshift=0.45cm]p\c.north |- b\c.south);   % input -> backward
+    \draw[farr] ([xshift=-0.15cm]f\c.north) |- (h\c.west);                                % forward -> h_t
+    \draw[barr] ([xshift=-0.15cm]b\c.north) -- ([xshift=-0.15cm]b\c.north |- h\c.south);  % backward -> h_t
+    \draw[black!55, line width=0.55pt] (h\c.north) -- (\x, 5.1);                          % h_t -> attention bus
+  }
+  \foreach \y in {0, 2.2, 3.2, 4.35} \node at (3.95, \y) {$\cdots$};
+
+  % recurrences: forward left to right, backward right to left
+  \draw[farr] (f1) -- (f2);
+  \draw[farr] (f2) -- (3.55, 2.2);
+  \draw[farr] (4.35, 2.2) -- (f3);
+  \draw[barr] (b3) -- (4.35, 3.2);
+  \draw[barr] (3.55, 3.2) -- (b2);
+  \draw[barr] (b2) -- (b1);
+
+  % one BiLSTM layer is drawn; the bracket says there are two
+  \draw[decorate, decoration={brace, amplitude=4pt}, black!55] (-1.0, 1.75) -- (-1.0, 3.65)
+    node[midway, left=5pt, align=center, font=\scriptsize] {BiLSTM\\layer\\$\times2$};
+
+  % tensor shapes
+  \node[dims] at (6.6, 0)    {$30\times153$ (Kaggle)\\$30\times126$ (app)};
+  \node[dims] at (6.6, 1.05) {$30\times128$};
+  \node[dims] at (6.6, 2.7)  {128 units per direction,\\dropout 0.3 between\\the two layers};
+  \node[dims] at (6.6, 4.35) {$30\times256$\\$\mathbf{h}_t=[\mathbf{h}^{\mathrm{fw}}_t;\,\mathbf{h}^{\mathrm{bw}}_t]$};
+
+  % ---- attention pooling and classifier
+  \node[side, fill=vizblue!6, draw=vizblue!70!black] (att) at (12.4, 4.35)
+    {\textbf{Attention pooling}\\[1pt] $e_t=\mathbf{v}^\top\tanh(W_a\mathbf{h}_t+\mathbf{b}_a)$\\
+     $\boldsymbol{\alpha}=\mathrm{softmax}(e_1,\dots,e_{30})$\\ $\mathbf{z}=\sum_t\alpha_t\mathbf{h}_t\in\mathbb{R}^{256}$};
+  \node[side] (fc)  at (12.4, 2.55) {Dense 256, ReLU, dropout 0.3};
+  \node[side] (out) at (12.4, 1.4)  {Dense + softmax: 250 / 6 classes};
+  \draw[black!55, line width=0.55pt] (0, 5.1) -- (9.9, 5.1);
+  \draw[arr] (9.9, 5.1) |- (att.west);
+  \node[font=\scriptsize, text=black!60, above] at (9.0, 5.1) {all $\mathbf{h}_1,\dots,\mathbf{h}_{30}$};
+  \draw[arr] (att) -- (fc);
+  \draw[arr] (fc) -- (out);
+\end{tikzpicture}
+\caption{\textbf{Model architecture}, unrolled over the 30 frames. Each frame vector $\mathbf{x}_t$ is projected to 128
+dimensions; a forward LSTM (blue) and a backward LSTM (orange), both implemented from the gate equations, read the
+sequence in opposite directions, and their outputs are concatenated into $\mathbf{h}_t$. Two such layers are stacked.
+Attention pooling weights the 30 frame vectors and sums them into one clip vector $\mathbf{z}$, which the classifier
+maps to sign probabilities. 840k parameters for 250 classes, 774k for the 6-sign app.}
+\label{fig:model}
+\end{figure*}

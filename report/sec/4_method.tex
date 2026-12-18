@@ -1,0 +1,59 @@
+\section{Method}
+\label{sec:method}
+
+\input{fig/overview}
+\input{fig/model}
+
+\Cref{fig:overview} summarises the pipeline and \cref{fig:model} shows the model. All steps after landmark
+extraction are shared by the study and the app; they differ only in the normalization and in which points are
+kept.
+
+\paragraph{Normalization.}
+\emph{Body} normalization (study) centres every clip on its mean shoulder midpoint $\mathbf{c}$ and divides by the
+mean shoulder width $w$: $\mathbf{p}' = (\mathbf{p}-\mathbf{c})/w$. It removes the signer's position and distance
+from the camera but keeps where and how the hands move relative to the body. \emph{Wrist} normalization expresses
+each hand in every frame relative to its own wrist and scale,
+$\mathbf{p}'_k = (\mathbf{p}_k-\mathbf{p}_{\text{wrist}})/\lVert\mathbf{p}_{\text{mcp}}-\mathbf{p}_{\text{wrist}}\rVert$,
+where mcp is the middle-finger knuckle; it keeps only the hand shape. Each clip is then resampled to $T{=}30$
+evenly spaced frames, and missing points become 0.
+
+\paragraph{Augmentation.}
+During training only: a non-uniform time warp (per-step speed factors in $[0.5, 1.5]$ plus a random crop of up to
+10\% at each end), a left/right mirror with probability 0.5 (negate $x$; in the study the hand and pose slots are
+swapped too, so left- and right-handed signers look alike), a rotation of up to $\pm15^\circ$ with a zoom of up to
+$\pm10\%$, and frame dropout that blanks 10\% of frames, mimicking missed detections.
+
+\paragraph{BiLSTM with attention.}
+Each frame vector is projected to 128 dimensions with LayerNorm. An LSTM layer~\cite{hochreiter1997lstm} computes,
+for every step $t$,
+\begin{equation}
+\begin{aligned}
+[\mathbf{i}_t;\mathbf{f}_t;\mathbf{o}_t] &= \sigma(W\mathbf{x}_t + U\mathbf{h}_{t-1} + \mathbf{b}),\\
+\mathbf{g}_t &= \tanh(W_g\mathbf{x}_t + U_g\mathbf{h}_{t-1} + \mathbf{b}_g),\\
+\mathbf{c}_t &= \mathbf{f}_t\odot\mathbf{c}_{t-1} + \mathbf{i}_t\odot\mathbf{g}_t,\quad
+\mathbf{h}_t = \mathbf{o}_t\odot\tanh(\mathbf{c}_t),
+\end{aligned}
+\end{equation}
+with all four gates in one matrix product and the input part precomputed for all 30 steps. A second LSTM reads the
+reversed sequence and the two outputs are concatenated per frame~\cite{schuster1997brnn}; two such layers with 128
+units per direction are stacked. With weights copied from \texttt{nn.LSTM}, our layer matches PyTorch's output to
+within $1.2\times10^{-7}$ (our GRU is checked the same way in the unit tests). Attention pooling~\cite{bahdanau2015attention} scores each frame and
+averages the frames with softmax weights,
+\begin{equation}
+e_t = \mathbf{v}^\top\tanh(W_a\mathbf{h}_t+\mathbf{b}_a),\quad
+\boldsymbol{\alpha} = \mathrm{softmax}(\mathbf{e}),\quad
+\mathbf{z} = \textstyle\sum_t \alpha_t\mathbf{h}_t,
+\end{equation}
+and $\mathbf{z}$ passes through a 256-unit ReLU layer to the class logits (840k parameters for 250 classes).
+
+\paragraph{Comparison models.}
+At an equal budget of ${\approx}0.84$M parameters: a \emph{1D-CNN} (three temporal convolutions, kernel 5, 234
+channels, batch norm, global average pooling), a \emph{BiGRU}~\cite{cho2014gru} with attention (148 units), a
+\emph{one-directional LSTM} (216 units), and the \emph{BiLSTM with mean pooling} instead of attention. All share the
+input projection and classification head.
+
+\paragraph{Training.}
+Cross-entropy with label smoothing 0.1~\cite{szegedy2016inception}, AdamW~\cite{loshchilov2019adamw} (learning rate
+$10^{-3}$, weight decay 0.05), a one-cycle schedule with 5\% warm-up and cosine decay~\cite{smith2019superconvergence},
+gradient-norm clipping at 1.0, batch size 256 and at most 60 epochs. We keep the weights of the epoch with the best
+validation accuracy and stop after 10 epochs without improvement. Every run uses the same seed (0).
