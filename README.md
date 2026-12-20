@@ -2,6 +2,7 @@
 
 
 Deep Learning course project · Amith Kandhi Manjunatha Reddy, Swetha Suravajjula
+
 [Video Link](https://drive.google.com/file/d/1GOg-hKYu252dFE51nurfd7dhscEgClHs/view)
 
 Both parts use the same idea: **MediaPipe** turns every video frame into hand (and body) landmarks, and a
