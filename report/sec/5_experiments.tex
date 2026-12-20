@@ -19,19 +19,21 @@ trained once, so differences of one or two points are within run-to-run variatio
 \paragraph{Main result and model comparison.}
 The proposed BiLSTM with attention reaches 54.0\% top-1, 78.1\% top-5 and 52.9\% macro F1 on unseen signers
 (\cref{tab:kaggle}); its validation accuracy was 57.2\% at the best epoch (52). The alternatives land within
-$-1.6$ to $+1.6$ points: the 1D-CNN is the most accurate (55.6\%) and, without a sequential recurrence, also about
+$-1.6$ to $+1.6$ points: the 1D-CNN scores highest (55.6\%) and, without a sequential recurrence, is also about
 $5\times$ faster on the CPU (0.4 vs.\ 1.9\,ms), followed by the BiGRU (55.1\%). Recurrence therefore brings no
-measurable benefit at this clip length: three stacked kernel-5 convolutions already see 13 of the 30 frames at once. Attention adds 1.6 points over mean pooling and the backward direction 0.6 points,
-both small effects. All models are fast enough for real time, the slowest at 2.0\,ms per clip.
+measurable benefit at this clip length; a plausible reason, which we did not test, is that three stacked kernel-5
+convolutions already see 13 of the 30 frames at once. Attention adds 1.6 points over mean pooling and the backward
+direction 0.6 points, both within run-to-run variation. All models are fast enough for real time, the slowest at 2.0\,ms per clip.
 
 \paragraph{Ablations.}
-Removing augmentation costs the most, 6.0 points top-1 and 4.9 top-5, and early stopping then ends training after
+Removing augmentation costs the most, 6.0 points top-1 and 5.0 top-5, and early stopping then ends training after
 47 epochs instead of 60: with only 15 training signers, variations in speed, handedness and pose have to be created
 artificially. Using raw MediaPipe coordinates instead of body normalization costs 2.1 points. Dropping the nine pose
-points (126 instead of 153 inputs) costs 1.0 point, within run-to-run variation, so hand position relative to the
-body adds at most a little beyond hand shape and motion. Wrist normalization, our original proposal, performs on par with body normalization
-($-0.3$ top-1, $+1.4$ top-5), so for these signs the hand trajectory adds little beyond the hand shape and the pose
-points that both variants keep.
+points (126 instead of 153 inputs) costs 1.0 point, within run-to-run variation; the hands stay body-normalized in
+that run, so the pose points themselves add at most a little. Wrist normalization, our original proposal, performs
+on par with body normalization ($-0.3$ top-1, $+1.3$ top-5). In that run the pose points, which include both wrists,
+stay body-normalized, so the path of the hands through space is still in the input; the ablation compares two
+ways of encoding the hands, not hands with and without their movement.
 
 \begin{figure}[t]
   \centering

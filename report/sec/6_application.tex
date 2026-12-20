@@ -5,7 +5,8 @@
 The app has a \emph{Learn} tab, where the reference video of a sign plays next to the webcam, and a \emph{Quiz}
 tab, which asks for the six signs in random order and shows the video after a wrong answer. Pressing record
 captures 3 seconds; the clip goes through MediaPipe and the model, and the answer counts as correct only if the
-requested sign has probability at least 0.5 (chance is 17\%), otherwise the app reports which sign it looked like.
+requested sign is the most probable one with probability at least 0.5 (chance is 17\%). If it is the most probable
+but below 0.5, the app asks for another try; if another sign is the most probable, it names that sign.
 The model is the architecture of \cref{sec:method} with six outputs (774k parameters), trained on the hand that is
 visible in more frames, placed in a fixed slot and wrist-normalized: these signs are hand shapes, and the app must
 not depend on where the learner sits. Training uses the recipe of \cref{sec:method} with batch size 32 and patience
@@ -24,7 +25,8 @@ not depend on where the learner sits. Training uses the recipe of \cref{sec:meth
   \setlength{\tabcolsep}{2.6pt}
   \input{tables/learnsign_results}
   \caption{LearnSign-6, 5-fold cross-validation over 120 clips (\%, mean $\pm$ std over folds), recall of the two
-  hardest signs, and number of parameters. Same folds and recipe for every model.}
+  hardest signs, and number of parameters. Same folds for every model; the neural models share one training recipe,
+  and logistic regression is fit on each fold's training and validation clips.}
   \label{tab:learnsign}
 \end{table}
 
@@ -33,8 +35,8 @@ On a fixed split (84 train, 18 validation, 18 test clips) the model reaches 88.9
 in 1.8\,ms per clip on a laptop CPU. Because 18 clips is a small test set, \cref{tab:learnsign} compares models with
 5-fold cross-validation: every clip is tested once and all models see the same folds. The BiLSTM reaches
 91.7\%\,$\pm$\,2.9 and every one of its 10 errors is a confusion between \emph{two} and \emph{three}, which differ
-only by the thumb (\cref{fig:hands}); the other four signs are recognized perfectly. As on Kaggle, the 1D-CNN is the
-most accurate (95.8\%), but it differs from the BiLSTM by only 5 of 120 clips, too few to rank architectures. Notably, logistic regression on the
+only by the thumb (\cref{fig:hands}); the other four signs are recognized perfectly. As on Kaggle, the 1D-CNN scores the
+highest (95.8\%), but it differs from the BiLSTM by only 5 of 120 clips, too few to rank architectures. Notably, logistic regression on the
 time-averaged hand (762 parameters, no temporal modeling) reaches 95.0\%: these six signs are essentially static,
 and a sequence model is not needed for them. With a single signer, these numbers measure consistency on one
 person's hands, not generalization to new users.
@@ -43,7 +45,8 @@ person's hands, not generalization to new users.
 In the first version of the app, a correctly performed \emph{C} was consistently recognized as \emph{B}. The cause
 was not the model but the data path: the browser records a mirror image of the webcam, and our mirror augmentation,
 taken over from the study, also swapped the hand slots, so the model never saw a mirrored hand in the slot where the
-app puts it. Mirroring the hand within its own slot raised the BiLSTM's 5-fold accuracy from 86.7\% to 91.7\% and
-turned a live recording of \emph{C} from \emph{B} (91\% confidence) into \emph{C} (94\%); the other architectures
-changed by between $-1.7$ and $+2.5$ points. Augmentation has to match the deployment input, not only the training
-data.
+app puts it. Mirroring the hand within its own slot turned a live recording of \emph{C} from \emph{B} (91\%
+confidence) into \emph{C} (94\%). It also raised the BiLSTM's 5-fold accuracy from 86.7\% to 91.7\% (the other
+architectures changed by between $-1.7$ and $+2.5$ points); as the cross-validation clips are not mirrored, this
+gain comes from no longer sending half of the augmented training hands to a slot the model never reads, and with
+one seed it is indicative only. Augmentation has to match the deployment input, not only the training data.

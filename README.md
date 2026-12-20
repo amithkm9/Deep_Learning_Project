@@ -27,7 +27,7 @@ Needs Python ≥ 3.12, [uv](https://docs.astral.sh/uv/) and a webcam. Our record
 repository, so nothing has to be trained or downloaded by hand.
 
 ```bash
-git clone <this repository> && cd <its folder>
+git clone https://github.com/amithkm9/Deep_Learning_Project.git && cd Deep_Learning_Project
 uv sync                 # installs everything (uv.lock)
 uv run pytest           # 31 tests, a few seconds
 uv run jupyter lab      # then open notebooks/
@@ -64,7 +64,8 @@ record a few of them with notebook 05 and retrain with notebook 06.
    **red** means wrong (it says which sign it looked like), amber means unsure, grey means no hand was seen.
 6. **Quiz tab:** the six signs in random order without the video; the first clear try counts, and the score and
    the signs to practise are shown at the end.
-7. **Stop it:** run the notebook's last cell (`app.close(); holistic.close()`), or restart the kernel.
+7. **Stop it:** in the notebook's last cell, remove the `#` in front of `app.close(); holistic.close()` and run it,
+   or restart the kernel.
 
 | problem | fix |
 |---|---|
@@ -135,7 +136,7 @@ not detected. All clips are stored as one compact `.npz` (`data/processed/landma
 ## Results (notebook 04, test signers never seen in training)
 
 Every model: same data, same recipe (AdamW, one-cycle cosine LR, label smoothing 0.1, gradient clipping 1.0,
-up to 60 epochs, early stopping on the validation signers), **~0.84M parameters**. Chance level is 0.004 (1/250).
+up to 60 epochs, early stopping on the validation signers), **0.81–0.84M parameters**. Chance level is 0.004 (1/250).
 
 | run | what changes | top-1 | top-5 | macro F1 | CPU ms / clip |
 |---|---|---|---|---|---|
@@ -233,7 +234,7 @@ Figures in `outputs/`: `training_curves.png`, `confusion_matrix.png`, `attention
 ## Comparing models (notebook 07)
 
 Same clips, same input, same training recipe and the same 5 cross-validation folds for every model (every clip
-is tested once); the neural models all have ~0.75–0.78M parameters.
+is tested once); the neural models all have 0.74–0.78M parameters.
 
 | model | what it tests | accuracy (1 person, 5 folds) |
 |---|---|---|
@@ -290,12 +291,12 @@ stateDiagram-v2
 ├── data/
 │   ├── raw/asl-signs/         Kaggle data, extracted (57 GB; not in git; notebook 01 downloads it, only 01–02 read it)
 │   ├── raw/custom/            our recordings: pNN/sign/seq_NN.npy
-│   ├── raw/reference_videos/  LearnSign "how to sign it" videos (downloaded)
-│   └── processed/             landmarks_kaggle.npz + split_kaggle.json, landmarks_custom.npz
-├── models/                    MediaPipe Holistic model (downloaded)
+│   ├── raw/reference_videos/  LearnSign "how to sign it" videos (in the repository)
+│   └── processed/             landmarks_custom.npz, split_kaggle.json; landmarks_kaggle.npz (not in git: notebook 02 builds it)
+├── models/                    MediaPipe Holistic model (in the repository)
 ├── runs/kaggle/               Part 1: the 9 trained runs (model, config, history, test results)
 ├── runs/custom/bilstm_attention/   Part 2: the trained model, used by the app
-├── runs/compare/              notebook 07's models per model and fold (a cache: notebook 07 rebuilds it)
+├── runs/compare/              notebook 07's results per model and fold (a cache: notebook 07 retrains what is missing)
 ├── outputs/                   figures of both parts (notebook 00's webcam snapshots are kept out of git)
 ├── report/                    the project report (CVPR format, 5-page limit): main.tex, sec/, main.pdf;
 │                              make_figures.py makes its figures and tables from runs/
@@ -321,7 +322,8 @@ and tables, then build it with [tectonic](https://tectonic-typesetting.github.io
 packages it needs:
 
 ```bash
-uv run python report/make_figures.py    # figures + tables from runs/ (needs the Kaggle .npz for Figure 2)
+uv run python report/make_figures.py    # figures + tables from runs/; needs landmarks_kaggle.npz,
+                                        # without it it stops after Table 2
 cd report && tectonic -X compile main.tex
 ```
 

@@ -2,10 +2,10 @@
 We recognize isolated signs by classifying sequences of MediaPipe hand and body landmarks with a bidirectional
 LSTM and attention pooling, implemented from scratch in PyTorch. On the Kaggle \emph{Isolated Sign Language
 Recognition} data (94,477 clips, 250 American Sign Language signs, 21 signers), the model reaches 54.0\% top-1 and
-78.1\% top-5 accuracy on three signers never seen in training. At an equal parameter budget, a 1D-CNN (55.6\%) and
-a BiGRU (55.1\%) do slightly better, and ablations show that data augmentation matters most ($-6.0$ points without
-it), followed by body-relative normalization ($-2.1$). We then use the model in a webcam quiz for six signs, trained
-on 120 clips we recorded ourselves (91.7\% in 5-fold cross-validation), and report a deployment pitfall: browsers
-record a mirror image that our mirror augmentation did not reproduce; fixing it raised accuracy from 86.7\% to
-91.7\% and corrected live misrecognitions.
+78.1\% top-5 accuracy on three signers never seen in training. At a similar parameter budget, a 1D-CNN (55.6\%) and
+a BiGRU (55.1\%) score slightly higher, within run-to-run variation, and ablations show that data augmentation
+matters most ($-6.0$ points without it). We then use the model in a webcam quiz for six signs, trained on 120 clips
+we recorded ourselves (91.7\% in 5-fold cross-validation), and report a deployment pitfall: browsers record a mirror
+image, and our mirror augmentation moved mirrored hands into the hand slot the app never uses. Mirroring within
+the slot corrected a live misrecognition and raised cross-validated accuracy from 86.7\% to 91.7\%.
 \end{abstract}

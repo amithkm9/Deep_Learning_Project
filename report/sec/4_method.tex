@@ -14,7 +14,8 @@ mean shoulder width $w$: $\mathbf{p}' = (\mathbf{p}-\mathbf{c})/w$. It removes t
 from the camera but keeps where and how the hands move relative to the body. \emph{Wrist} normalization expresses
 each hand in every frame relative to its own wrist and scale,
 $\mathbf{p}'_k = (\mathbf{p}_k-\mathbf{p}_{\text{wrist}})/\lVert\mathbf{p}_{\text{mcp}}-\mathbf{p}_{\text{wrist}}\rVert$,
-where mcp is the middle-finger knuckle; it keeps only the hand shape. Each clip is then resampled to $T{=}30$
+where mcp is the middle-finger knuckle; the hand points then carry only the hand shape (the nine body points,
+when used, stay body-normalized). Each clip is then resampled to $T{=}30$
 evenly spaced frames, and missing points become 0.
 
 \paragraph{Augmentation.}
@@ -28,7 +29,7 @@ Each frame vector is projected to 128 dimensions with LayerNorm. An LSTM layer~\
 for every step $t$,
 \begin{equation}
 \begin{aligned}
-[\mathbf{i}_t;\mathbf{f}_t;\mathbf{o}_t] &= \sigma(W\mathbf{x}_t + U\mathbf{h}_{t-1} + \mathbf{b}),\\
+{}[\mathbf{i}_t;\mathbf{f}_t;\mathbf{o}_t] &= \sigma(W\mathbf{x}_t + U\mathbf{h}_{t-1} + \mathbf{b}),\\
 \mathbf{g}_t &= \tanh(W_g\mathbf{x}_t + U_g\mathbf{h}_{t-1} + \mathbf{b}_g),\\
 \mathbf{c}_t &= \mathbf{f}_t\odot\mathbf{c}_{t-1} + \mathbf{i}_t\odot\mathbf{g}_t,\quad
 \mathbf{h}_t = \mathbf{o}_t\odot\tanh(\mathbf{c}_t),
@@ -47,7 +48,7 @@ e_t = \mathbf{v}^\top\tanh(W_a\mathbf{h}_t+\mathbf{b}_a),\quad
 and $\mathbf{z}$ passes through a 256-unit ReLU layer to the class logits (840k parameters for 250 classes).
 
 \paragraph{Comparison models.}
-At an equal budget of ${\approx}0.84$M parameters: a \emph{1D-CNN} (three temporal convolutions, kernel 5, 234
+At a similar budget of 0.81--0.84M parameters: a \emph{1D-CNN} (three temporal convolutions, kernel 5, 234
 channels, batch norm, global average pooling), a \emph{BiGRU}~\cite{cho2014gru} with attention (148 units), a
 \emph{one-directional LSTM} (216 units), and the \emph{BiLSTM with mean pooling} instead of attention. All share the
 input projection and classification head.

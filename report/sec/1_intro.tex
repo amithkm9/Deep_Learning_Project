@@ -18,7 +18,7 @@ landmark trajectory.
 \item We implement LSTM and GRU layers from their gate equations, a bidirectional wrapper and attention pooling, and
 verify them numerically against PyTorch's built-in layers.
 \item On 250 signs with a strict signer-independent split, we compare the proposed BiLSTM with attention against a
-1D-CNN, a BiGRU, a one-directional LSTM and a BiLSTM without attention at equal parameter budget (${\approx}0.84$M),
+1D-CNN, a BiGRU, a one-directional LSTM and a BiLSTM without attention at a similar parameter budget (0.81--0.84M),
 and ablate normalization, augmentation and pose points.
 \item We use the same architecture in a webcam learning app for six signs from the LearnSign app, trained on our
 own recordings, and report a failure mode specific to deployment: the interaction between a mirrored webcam stream
