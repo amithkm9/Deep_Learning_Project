@@ -23,7 +23,6 @@ RIGHT_HAND = slice(21, 42)
 POSE = slice(42, 42 + len(POSE_IDX))
 N_POINTS = 42 + len(POSE_IDX)  # 51
 N_FEATURES = N_POINTS * 3  # 153
-N_FEATURES_NO_POSE = 42 * 3  # 126
 
 # Positions inside our 51-point array.
 L_SHOULDER, R_SHOULDER = 42 + POSE_IDX.index(11), 42 + POSE_IDX.index(12)

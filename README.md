@@ -35,7 +35,7 @@ uv run jupyter lab      # then open notebooks/
 
 | I want to … | open | needs |
 |---|---|---|
-| try the Learn + Quiz app with our trained model | `08_quiz_app`, Run All | a webcam; downloads the 13 MB MediaPipe model the first time (internet) |
+| try the Learn + Quiz app with our trained model | `08_quiz_app`, Run All (step by step below) | a webcam (the MediaPipe model is already in `models/`) |
 | retrain the BiLSTM on our recordings | `06_train_bilstm` (~10 s), then `08` | nothing else |
 | compare the 5 models on our recordings | `07_compare_models` (~1 min) | nothing else |
 | add my own recordings | `05_collect_data` with a new `SIGNER` number, then `06`, then `08` | a webcam |
@@ -44,6 +44,34 @@ uv run jupyter lab      # then open notebooks/
 
 The model in the repository was trained on one person's hands. It works best for that person; for other people,
 record a few of them with notebook 05 and retrain with notebook 06.
+
+## Run the app, step by step
+
+1. **Install uv** (once): `brew install uv`, or `curl -LsSf https://astral.sh/uv/install.sh | sh`.
+2. **Get the project and its packages:**
+   ```bash
+   git clone https://github.com/amithkm9/Deep_Learning_Project.git
+   cd Deep_Learning_Project
+   uv sync                 # creates .venv with Python ≥ 3.12 and every package
+   uv run pytest           # optional: 31 tests should pass
+   ```
+3. **Open the notebook:** `uv run jupyter lab`, then `notebooks/08_quiz_app.ipynb` → *Run → Run All Cells*.
+   In VS Code instead: open the notebook and pick the kernel `.venv/bin/python` (top right).
+4. **The app opens in a new browser tab** at `http://127.0.0.1:7860` (if nothing opens, click the link the notebook
+   prints). Allow camera access when the browser asks.
+5. **Learn tab:** choose a sign (one, two, three, A, B, C). The video shows how to sign it next to your webcam.
+   Press record, hold the sign up: it records 3 seconds and stops by itself. A **green** banner means correct,
+   **red** means wrong (it says which sign it looked like), amber means unsure, grey means no hand was seen.
+6. **Quiz tab:** the six signs in random order without the video; the first clear try counts, and the score and
+   the signs to practise are shown at the end.
+7. **Stop it:** run the notebook's last cell (`app.close(); holistic.close()`), or restart the kernel.
+
+| problem | fix |
+|---|---|
+| `no trained model yet: run notebook 06 first` | `runs/custom/bilstm_attention/model.pt` is missing: run notebook 06 (~10 s) |
+| the webcam stays black or the browser shows no camera | macOS: System Settings → Privacy & Security → Camera, allow your browser (and Terminal / VS Code) |
+| `ModuleNotFoundError` | the notebook is not on the project's kernel: start Jupyter with `uv run jupyter lab`, or pick `.venv` in VS Code |
+| a sign is often read as another | the model knows one person's hands: hold the whole hand in the picture, turned the way the video shows it; or record yourself with notebook 05 and retrain with 06 |
 
 ## Notebooks: run them in this order
 
@@ -260,7 +288,7 @@ stateDiagram-v2
 │   └── viz.py                 drawing landmarks and hand paths
 ├── tests/test_slr.py          31 unit tests (layers vs PyTorch, features of both parts, Kaggle reader, quiz rules)
 ├── data/
-│   ├── raw/asl-signs/         Kaggle data, extracted (57 GB; notebook 01 downloads it)
+│   ├── raw/asl-signs/         Kaggle data, extracted (57 GB; not in git; notebook 01 downloads it, only 01–02 read it)
 │   ├── raw/custom/            our recordings: pNN/sign/seq_NN.npy
 │   ├── raw/reference_videos/  LearnSign "how to sign it" videos (downloaded)
 │   └── processed/             landmarks_kaggle.npz + split_kaggle.json, landmarks_custom.npz
@@ -271,6 +299,9 @@ stateDiagram-v2
 ├── outputs/                   figures of both parts (notebook 00's webcam snapshots are kept out of git)
 ├── report/                    the project report (CVPR format, 5-page limit): main.tex, sec/, main.pdf;
 │                              make_figures.py makes its figures and tables from runs/
+├── slides/                    sign_language_project.pptx: an 11-slide presentation of the project
+├── Sign Language Project - Presentation and Demo.mp4   recorded talk (8:32): Part 1, Part 2, the live app demo
+│                              and how we recorded our dataset; has chapters
 ├── pyproject.toml, uv.lock    dependencies (uv)
 └── Project_Proposal.pdf       the original course proposal (Part 1)
 ```
@@ -344,3 +375,17 @@ cd report && tectonic -X compile main.tex
   shapes); shorter abstract. Still within 5 pages (references start on page 5).
 - Git: `.gitignore` leaves out the Kaggle raw data and `landmarks_kaggle.npz` (rebuilt by notebooks 01–02),
   `.venv`, caches and the webcam snapshots; pushed to GitHub.
+- Slides: `slides/sign_language_project.pptx`, an 11-slide presentation (problem, pipeline and model; Part 1 in six slides: data,
+  preprocessing and augmentation, inside the model, training, results and ablations, model comparison and errors;
+  the LearnSign app; what we learned about deep learning; takeaways) with speaker notes; numbers and figures taken from the report.
+
+**2026-12-20**
+- Video: `Sign Language Project - Presentation and Demo.mp4`, the recorded talk edited into one video: title cards,
+  the pauses and the "thank you" between the parts cut, 15 s of our dataset recording added before the closing,
+  even loudness and chapters.
+- README: a step-by-step "Run the app" section with a troubleshooting table; the MediaPipe model is in the
+  repository, so nothing is downloaded on the first run.
+- Cleanup: the extracted Kaggle data (53 GB, never in git) moved to the Trash; only notebooks 01–02 read it, and
+  `landmarks_kaggle.npz` is kept, so notebooks 03–04, the report and its figures still run. Also moved: test/lint
+  caches, `__pycache__` and notebook 00's webcam snapshots (it writes them again), and an unused constant in
+  `slr/features.py`. `runs/compare/` (notebook 07's cache, also read by `report/make_figures.py`) restored.
