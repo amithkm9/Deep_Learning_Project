@@ -1,6 +1,8 @@
 # Sign language recognition with a BiLSTM: a 250-sign study and a 6-sign learning app.
 
+
 Deep Learning course project · Amith Kandhi Manjunatha Reddy, Swetha Suravajjula
+[Video Link](https://drive.google.com/file/d/1GOg-hKYu252dFE51nurfd7dhscEgClHs/view)
 
 Both parts use the same idea: **MediaPipe** turns every video frame into hand (and body) landmarks, and a
 **Bidirectional LSTM with attention, written from scratch in PyTorch**, classifies the 30-frame sequence.
@@ -336,4 +338,4 @@ cd report && tectonic -X compile main.tex
 - **After recording more people:** run notebook 05's last section, then 06, then 08 (and 07).
 - **After changing the code:** restart the notebook's kernel, so it loads the new `slr/` code.
 
-[Video Link](https://drive.google.com/file/d/1GOg-hKYu252dFE51nurfd7dhscEgClHs/view)
+
