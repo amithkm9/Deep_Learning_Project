@@ -335,3 +335,5 @@ cd report && tectonic -X compile main.tex
   the trained runs in `runs/kaggle/`; delete a run's folder to train it again.
 - **After recording more people:** run notebook 05's last section, then 06, then 08 (and 07).
 - **After changing the code:** restart the notebook's kernel, so it loads the new `slr/` code.
+
+[Video Link](https://drive.google.com/file/d/1GOg-hKYu252dFE51nurfd7dhscEgClHs/view)
