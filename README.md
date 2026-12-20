@@ -8,7 +8,7 @@ Both parts use the same idea: **MediaPipe** turns every video frame into hand (a
 - **Part 1 · The study (notebooks 01–04).** The Kaggle *Google – Isolated Sign Language Recognition* dataset:
   ~94k clips of **250 ASL signs** by 21 people. Preprocessing, the BiLSTM, 4 comparison architectures and
   4 ablations, all tested on **3 signers the models never saw**.
-- **Part 2 · The application (notebooks 05–08).** Six signs from the [LearnSign](https://github.com/amithkm9/LearnSign-next)
+- **Part 2 · The application (notebooks 05–08).** Six signs from the LearnSign
   app, **one, two, three, A, B, C**: we record our own dataset, train the same BiLSTM on it, compare models on it,
   and use it in a webcam app that teaches and quizzes the signs.
 
@@ -300,7 +300,7 @@ stateDiagram-v2
 ├── report/                    the project report (CVPR format, 5-page limit): main.tex, sec/, main.pdf;
 │                              make_figures.py makes its figures and tables from runs/
 ├── slides/                    sign_language_project.pptx: an 11-slide presentation of the project
-├── Sign Language Project - Presentation and Demo.mp4   recorded talk (8:32): Part 1, Part 2, the live app demo
+├── Presentation and Demo.mp4   recorded talk (8:32): Part 1, Part 2, the live app demo
 │                              and how we recorded our dataset; has chapters
 ├── pyproject.toml, uv.lock    dependencies (uv)
 └── Project_Proposal.pdf       the original course proposal (Part 1)
