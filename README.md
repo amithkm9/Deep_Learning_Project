@@ -1,4 +1,4 @@
-# Sign language recognition with a BiLSTM: a 250-sign study and a 6-sign learning app
+# Sign language recognition with a BiLSTM: a 250-sign study and a 6-sign learning app.
 
 Deep Learning course project · Amith Kandhi Manjunatha Reddy, Swetha Suravajjula
 
