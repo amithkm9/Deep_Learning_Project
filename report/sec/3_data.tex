@@ -1,6 +1,8 @@
 \section{Datasets}
 \label{sec:data}
 
+\input{fig/mediapipe}
+
 \begin{table}[t]
   \centering\small
   \setlength{\tabcolsep}{3pt}
@@ -25,7 +27,7 @@
 The competition data~\cite{chow2023gislr} contains 94,477 clips of 250 signs by 21 signers, stored as MediaPipe
 Holistic output: 543 landmarks per frame (468 face, 33 pose, 21 per hand), with missing hands marked as NaN. We keep
 the two hands and nine upper-body points (nose, mouth corners, shoulders, elbows, wrists), \ie $51$ points $\times$
-$(x,y,z)$, and drop the face. Clips are short and irregular (median 22 frames, range 2--537). We split by
+$(x,y,z)$, and drop the face (\cref{fig:mediapipe}). Clips are short and irregular (median 22 frames, range 2--537). We split by
 \emph{signer}, not by clip: 15 signers for training, 3 for validation (model selection and early stopping) and 3 for
 testing, used once at the end (\cref{tab:data}). The test numbers therefore estimate accuracy for a new person.
 

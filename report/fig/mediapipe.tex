@@ -1,0 +1,15 @@
+\begin{figure*}[t]
+\centering
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular}{@{}ccc@{}}
+\includegraphics[width=0.329\textwidth]{fig/mediapipe_swetha_raw.jpg} &
+\includegraphics[width=0.329\textwidth]{fig/mediapipe_swetha_landmarks.jpg} &
+\includegraphics[width=0.329\textwidth]{fig/mediapipe_amith_landmarks.jpg} \\[-1pt]
+\footnotesize (a) webcam frame & \footnotesize (b) its MediaPipe landmarks & \footnotesize (c) a second person
+\end{tabular}
+\caption{\textbf{From a webcam frame to landmarks.} (a) One of the authors signing \emph{two}. (b) The same frame
+after MediaPipe Holistic, with the points we keep: the 21 points of the hand (red, numbered from the wrist, 0, to
+the fingertips; point 9, the middle-finger knuckle, sets the scale of wrist normalization) and the upper-body points
+in view (green). (c) The other author. Every frame becomes 51 points with $(x,y,z)$ coordinates.}
+\label{fig:mediapipe}
+\end{figure*}

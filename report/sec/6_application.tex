@@ -33,14 +33,14 @@ On a fixed split (84 train, 18 validation, 18 test clips) the model reaches 88.9
 in 1.8\,ms per clip on a laptop CPU. Because 18 clips is a small test set, \cref{tab:learnsign} compares models with
 5-fold cross-validation: every clip is tested once and all models see the same folds. The BiLSTM reaches
 91.7\%\,$\pm$\,2.9 and every one of its 10 errors is a confusion between \emph{two} and \emph{three}, which differ
-only by the thumb (\cref{fig:hands}); the other four signs are recognised perfectly. As on Kaggle, the 1D-CNN is the
+only by the thumb (\cref{fig:hands}); the other four signs are recognized perfectly. As on Kaggle, the 1D-CNN is the
 most accurate (95.8\%), but it differs from the BiLSTM by only 5 of 120 clips, too few to rank architectures. Notably, logistic regression on the
-time-averaged hand (762 parameters, no temporal modelling) reaches 95.0\%: these six signs are essentially static,
+time-averaged hand (762 parameters, no temporal modeling) reaches 95.0\%: these six signs are essentially static,
 and a sequence model is not needed for them. With a single signer, these numbers measure consistency on one
-person's hands, not generalisation to new users.
+person's hands, not generalization to new users.
 
 \paragraph{The mirror pitfall.}
-In the first version of the app, a correctly performed \emph{C} was consistently recognised as \emph{B}. The cause
+In the first version of the app, a correctly performed \emph{C} was consistently recognized as \emph{B}. The cause
 was not the model but the data path: the browser records a mirror image of the webcam, and our mirror augmentation,
 taken over from the study, also swapped the hand slots, so the model never saw a mirrored hand in the slot where the
 app puts it. Mirroring the hand within its own slot raised the BiLSTM's 5-fold accuracy from 86.7\% to 91.7\% and

@@ -20,16 +20,16 @@ trained once, so differences of one or two points are within run-to-run variatio
 The proposed BiLSTM with attention reaches 54.0\% top-1, 78.1\% top-5 and 52.9\% macro F1 on unseen signers
 (\cref{tab:kaggle}); its validation accuracy was 57.2\% at the best epoch (52). The alternatives land within
 $-1.6$ to $+1.6$ points: the 1D-CNN is the most accurate (55.6\%) and, without a sequential recurrence, also about
-$5\times$ faster on the CPU (0.4 vs.\ 1.9\,ms), followed by the BiGRU (55.1\%). Recurrence is therefore not
-necessary at this clip length: three stacked kernel-5 convolutions already see 13 of the 30 frames at once. Attention adds 1.6 points over mean pooling and the backward direction 0.6 points,
+$5\times$ faster on the CPU (0.4 vs.\ 1.9\,ms), followed by the BiGRU (55.1\%). Recurrence therefore brings no
+measurable benefit at this clip length: three stacked kernel-5 convolutions already see 13 of the 30 frames at once. Attention adds 1.6 points over mean pooling and the backward direction 0.6 points,
 both small effects. All models are fast enough for real time, the slowest at 2.0\,ms per clip.
 
 \paragraph{Ablations.}
 Removing augmentation costs the most, 6.0 points top-1 and 4.9 top-5, and early stopping then ends training after
 47 epochs instead of 60: with only 15 training signers, variations in speed, handedness and pose have to be created
 artificially. Using raw MediaPipe coordinates instead of body normalization costs 2.1 points. Dropping the nine pose
-points (126 instead of 153 inputs) costs 1.0 point, so hand position relative to the body carries some information
-beyond hand shape and motion. Wrist normalization, our original proposal, performs on par with body normalization
+points (126 instead of 153 inputs) costs 1.0 point, within run-to-run variation, so hand position relative to the
+body adds at most a little beyond hand shape and motion. Wrist normalization, our original proposal, performs on par with body normalization
 ($-0.3$ top-1, $+1.4$ top-5), so for these signs the hand trajectory adds little beyond the hand shape and the pose
 points that both variants keep.
 
@@ -43,14 +43,15 @@ points that both variants keep.
 
 \paragraph{Training and attention.}
 \Cref{fig:train}a shows a steady gap between training accuracy (85\% in the last epoch, on augmented clips) and
-the best validation accuracy (57\%): the main difficulty is generalising to new signers, not fitting the training set. On
+the best validation accuracy (57\%): the main difficulty is generalizing to new signers, not fitting the training set. On
 average the model puts more weight on the early and middle frames than on the last ones (\cref{fig:train}b;
 frames 1--5 receive 18.2\% of the weight, frames 26--30 only 13.0\%). Because each BiLSTM output already mixes
 information from the whole clip, we read these weights as a sanity check rather than an explanation.
 
 \paragraph{Error analysis.}
-Per-sign test accuracy ranges from 95\% (\emph{fireman}) to 4\% (\emph{yucky}); 24 signs are recognised at least
-80\% of the time and 14 less than 20\%. The most frequent confusions are pairs that are similar in form or meaning:
-\emph{awake}$\to$\emph{wake} (39 clips), \emph{listen}$\to$\emph{hear} (35), \emph{hear}$\to$\emph{ear} (25),
-\emph{look}$\to$\emph{see} (24) and \emph{pen}$\to$\emph{pencil} (19). Several of these differ mainly in facial
-expression or fine finger motion, which our 51 points do not capture.
+Per-sign test accuracy ranges from 95\% (\emph{fireman}) to 4\% (\emph{yucky}); 24 signs are recognized at least
+80\% of the time and 14 less than 20\%. The most frequent confusions are mostly pairs that are similar in form or meaning:
+\emph{awake}$\to$\emph{wake} (39 clips), \emph{listen}$\to$\emph{hear} (35), \emph{hear}$\to$\emph{ear} (25) and
+\emph{look}$\to$\emph{see} (24), followed by \emph{hello}$\to$\emph{pretend} (20) and \emph{pen}$\to$\emph{pencil}
+(19). Such pairs use similar hand shapes at the same place on the body; what separates them may be facial
+expression or mouthing, which our 51 points do not include.

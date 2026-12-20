@@ -224,7 +224,7 @@ flowchart LR
   training and is the whole test set: the accuracy a new user can expect.
 
 **Current result** (1 person, `TEST_PERSON = None`): best epoch 16, validation accuracy 0.944 (17 / 18), test
-accuracy 0.889 (16 / 18 clips), the same on the mirrored test clips, 1.9 ms per clip on CPU. 18 clips is a small
+accuracy 0.889 (16 / 18 clips), the same on the mirrored test clips, 1.8 ms per clip on CPU. 18 clips is a small
 test: 5-fold cross-validation in notebook 07 gives this model **0.917 ± 0.03**. Record more people for a
 meaningful number.
 
@@ -333,59 +333,3 @@ cd report && tectonic -X compile main.tex
   the trained runs in `runs/kaggle/`; delete a run's folder to train it again.
 - **After recording more people:** run notebook 05's last section, then 06, then 08 (and 07).
 - **After changing the code:** restart the notebook's kernel, so it loads the new `slr/` code.
-
-## Change log
-
-**2026-12-17**
-- Narrowed the project from the 250 Kaggle ASL signs to the 6 LearnSign signs; the Kaggle notebooks, data
-  (~91 GB) and models were removed.
-- New dataset recorded with our own webcam tool (notebook 02): p01, 120 clips.
-- Notebook 03 trains the BiLSTM + attention on our recordings only; notebook 04 is the Learn + Quiz app using
-  that model. The old LearnSign model, its training clips and the comparison with it were removed.
-- Notebook 05 compares 5 architectures and a no-time baseline on the same data and folds.
-
-**2026-12-18**
-- Fixed: the app read C as B. The browser records a mirror image, and the mirror augmentation moved the hand into
-  the other hand slot, so the model never saw a mirrored hand where the app puts it. Now the hand is flipped in
-  its own slot; the BiLSTM went from 0.867 to 0.917 (5-fold) and the app's C is recognised (94%).
-- App: recording stops by itself after 3 seconds (red frame, countdown); results show as a bright green (correct),
-  red (wrong), amber (unsure) or grey (no hand) banner.
-- Cleanup: only the input the model uses is left in the code (one hand, wrist normalization, 126 numbers); the
-  unused body normalization, pose features, unused helpers and the `ipywidgets` package were removed, and
-  notebook 01 now shows the real model input. Predictions are identical before and after.
-
-**2026-12-18 (later)**
-- The project is now in two parts: Part 1 is the Kaggle 250-sign study again (notebooks 01–04, restored with
-  their processed data, the 9 trained runs and figures), Part 2 is the 6-sign app (notebooks 05–08, renumbered from
-  02–05). The webcam introduction is notebook 00 and shows both inputs (153 and 126 numbers).
-- The code serves both parts: body normalization, body points and the hand-swapping mirror are back as the
-  defaults (Part 1); Part 2 asks for wrist normalization, no body points and the in-slot mirror explicitly.
-  Part 2's predictions are unchanged. Kaggle reading, the signer split, top-5 accuracy and the `kaggle`, `pyarrow`
-  and `tqdm` packages are back; tests for both parts (31).
-- Notebooks 03 and 04 load the finished Kaggle runs instead of training again; notebook 02 skips extraction when
-  the `.npz` exists. The 37 GB Kaggle zip stays deleted (the extracted data is kept).
-- README: a Quick start (what runs straight after cloning, and what needs the Kaggle download).
-- Notebook 04 works without the Kaggle data: the results table and chart come from the finished runs in
-  `runs/kaggle/`; the error analysis needs the data and is skipped without it.
-- Project report in `report/` (CVPR author-kit, 4 pages + references): datasets, method, the Kaggle comparison
-  and ablations, and the LearnSign-6 app with the mirror finding. Its figures and tables are generated from the
-  saved runs by `report/make_figures.py`; every reference was checked against its publisher or arXiv record.
-- Report: an overview figure in the Method section, above the architecture diagram (a real test clip: its landmarks, preprocessing, the model and its actual top-5
-  prediction) and an architecture diagram (the BiLSTM unrolled over time, attention pooling, classifier, tensor
-  shapes); shorter abstract. Still within 5 pages (references start on page 5).
-- Git: `.gitignore` leaves out the Kaggle raw data and `landmarks_kaggle.npz` (rebuilt by notebooks 01–02),
-  `.venv`, caches and the webcam snapshots; pushed to GitHub.
-- Slides: `slides/sign_language_project.pptx`, an 11-slide presentation (problem, pipeline and model; Part 1 in six slides: data,
-  preprocessing and augmentation, inside the model, training, results and ablations, model comparison and errors;
-  the LearnSign app; what we learned about deep learning; takeaways) with speaker notes; numbers and figures taken from the report.
-
-**2026-12-20**
-- Video: `Sign Language Project - Presentation and Demo.mp4`, the recorded talk edited into one video: title cards,
-  the pauses and the "thank you" between the parts cut, 15 s of our dataset recording added before the closing,
-  even loudness and chapters.
-- README: a step-by-step "Run the app" section with a troubleshooting table; the MediaPipe model is in the
-  repository, so nothing is downloaded on the first run.
-- Cleanup: the extracted Kaggle data (53 GB, never in git) moved to the Trash; only notebooks 01–02 read it, and
-  `landmarks_kaggle.npz` is kept, so notebooks 03–04, the report and its figures still run. Also moved: test/lint
-  caches, `__pycache__` and notebook 00's webcam snapshots (it writes them again), and an unused constant in
-  `slr/features.py`. `runs/compare/` (notebook 07's cache, also read by `report/make_figures.py`) restored.
